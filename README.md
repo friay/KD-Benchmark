@@ -17,3 +17,9 @@
 | Relation | dist | 2022 | Intra-sample inter-class and cross-sample same-class Pearson correlation | [DIST](https://github.com/hunto/DIST_KD) |
 
 ![](src/fig01_main_comparison.png)
+
+Clone the KD-Benchmark repository:
+
+```bash
+git clone https://github.com/friay/KD-Benchmark.git
+```
