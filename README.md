@@ -12,7 +12,7 @@
   <a href="#repository-structure"><img src="https://img.shields.io/badge/Repository-DB2777?style=flat-square" alt="Repository Structure"></a>
 </p>
 
-KD-Benchmark compares **13 knowledge distillation methods** across response-based, feature-based, and relation-based approaches under a shared training pipeline.
+KD-Benchmark compares **13 knowledge distillation methods** across response-based, feature-based, and relation-based approaches under a shared training pipeline.✨
 
 ## Highlights
 
@@ -366,4 +366,4 @@ KD-Benchmark/
 
 **This project is the course project of lightweight deep learning.**
 (๑•̀ㅂ•́)و✧
-
+٩(๑•̀ω•́๑)۶
