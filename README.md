@@ -1,10 +1,12 @@
 # KD-Benchmark
 
-**A PyTorch benchmark for knowledge distillation on CIFAR-100.**
+KD-Benchmark compares **13 knowledge distillation methods** across response-based, feature-based, and relation-based approaches under a shared training pipeline. ✨
 
-KD-Benchmark compares **13 knowledge distillation methods** across response-based, feature-based, and relation-based approaches under a shared training pipeline. 
-
- [Supported Methods](#supported-methods) · [Results](#results) · [Getting Started](#getting-started) · [Extended Experiments](#extended-experiments) · [Repository Structure](#repository-structure)
+[![Supported Methods](https://img.shields.io/badge/Supported_Methods-2563EB?style=for-the-badge)](#supported-methods)
+[![Results](https://img.shields.io/badge/Results-059669?style=for-the-badge)](#results)
+[![Getting Started](https://img.shields.io/badge/Getting_Started-EA580C?style=for-the-badge)](#getting-started)
+[![Extended Experiments](https://img.shields.io/badge/Extended_Experiments-7C3AED?style=for-the-badge)](#extended-experiments)
+[![Repository Structure](https://img.shields.io/badge/Repository_Structure-475569?style=for-the-badge)](#repository-structure)
 
 ## Highlights
 
@@ -39,23 +41,25 @@ CIFAR-100 classification with a ResNet-110 teacher and a ResNet-32 student. Gain
 
 ![Test accuracy and distillation gains across 13 methods](sec/main_comparison.png)
 
-| Category | Method | Top-1 (%) | Gain (pp) |
-|:---|:---|---:|---:|
-| Baseline | Teacher · ResNet-110 | 73.47 | — |
-| Baseline | Vanilla · ResNet-32 | 70.41 | — |
-| Response | KD | 72.53 | +2.12 |
-| Response | DKD | 72.87 | +2.46 |
-| Response | CTKD | 72.39 | +1.98 |
-| Response | LSKD | 72.90 | +2.49 |
-| Response | RLD | 72.41 | +2.00 |
-| Response | **GDKD** | **73.37** | **+2.96** |
-| Feature | FitNet | 72.15 | +1.74 |
-| Feature | AT | 71.72 | +1.31 |
-| Feature | NST | 71.34 | +0.93 |
-| Feature | ReviewKD | 72.75 | +2.34 |
-| Relation | SP | 72.56 | +2.15 |
-| Relation | RKD | 71.24 | +0.83 |
-| Relation | DIST | 73.04 | +2.63 |
+| Category | Model / Method | Top-1 (%) ↑ | Top-5 (%) ↑ | Gain (pp) ↑ | ECE (%) ↓ |
+|:---|:---|---:|---:|---:|---:|
+| **Baseline** | Teacher ResNet-110 | 73.47 | 92.81 | — | 12.86 |
+| | Vanilla ResNet-32 | 70.41 | 91.77 | +0.00 | 9.85 |
+| **Response-based** | KD | 72.53 | 92.91 | +2.12 | 13.19 |
+| | DKD | 72.87 | 92.95 | +2.46 | 12.11 |
+| | CTKD | 72.39 | 93.08 | +1.98 | 12.82 |
+| | LSKD | 72.90 | 93.12 | +2.49 | 12.41 |
+| | RLD | 72.41 | **93.15** | +2.00 | 10.35 |
+| | GDKD | **73.37** | 93.10 | **+2.96** | 12.04 |
+| **Feature-based** | FitNet | 72.15 | 92.56 | +1.74 | 13.46 |
+| | AT | 71.72 | 92.67 | +1.31 | 9.38 |
+| | NST | 71.34 | 92.13 | +0.93 | **8.10** |
+| | ReviewKD | 72.75 | 92.75 | +2.34 | 8.79 |
+| **Relation-based** | SP | 72.56 | 92.95 | +2.15 | 8.34 |
+| | RKD | 71.24 | 92.76 | +0.83 | 9.80 |
+| | DIST | 73.04 | 93.03 | +2.63 | 13.23 |
+
+**Bold** marks the best result among the distillation methods. ↑ Higher is better; ↓ lower is better. ECE is the expected calibration error, expressed as a percentage.
 
 All 13 methods improve upon the Vanilla baseline in this experiment. GDKD achieves the highest student Top-1 accuracy; ReviewKD and DIST lead their respective categories.
 
@@ -65,13 +69,13 @@ All 13 methods improve upon the Vanilla baseline in this experiment. GDKD achiev
 
 ![Deployment cost of the teacher, Vanilla student, and GDKD student](sec/deployment.png)
 
-| Metric | Teacher · ResNet-110 | GDKD Student · ResNet-32 |
-|:---|---:|---:|
-| Parameters | 1.734 M | 0.470 M |
-| MACs | 252.89 M | 68.87 M |
-| Checkpoint size | 6.81 MiB | 1.85 MiB |
-| Inference latency, batch size 1 | 8.06 ms | 2.27 ms |
-| Test Top-1 accuracy | 73.47% | 73.37% |
+| Model | Top-1 (%) | Parameters (M) | MACs (M) | Checkpoint (MiB) | Latency (ms) | Throughput (images/s) |
+|:---|---:|---:|---:|---:|---:|---:|
+| Teacher ResNet-110 | 73.47 | 1.734 | 252.89 | 6.81 | 8.061 | 3740 |
+| Vanilla ResNet-32 | 70.41 | 0.470 | 68.87 | 1.85 | 2.232 | 13400 |
+| GDKD ResNet-32 | 73.37 | 0.470 | 68.87 | 1.85 | 2.271 | 12598 |
+
+Latency is measured at batch size 1; throughput is measured at batch size 32.
 
 The student reduces parameter count by approximately **72.9%** and MACs by **72.8%** relative to the teacher. Only the student network is used at inference time; the teacher and auxiliary training modules are excluded.
 
@@ -213,4 +217,3 @@ KD-Benchmark/
 
 **This project is the course project of lightweight deep learning.**
 (๑•̀ㅂ•́)و✧
-
