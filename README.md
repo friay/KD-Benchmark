@@ -2,7 +2,6 @@
 
 <p align="center">
   <strong>Knowledge Distillation on CIFAR-100</strong><br>
-  <sub>13 distillation methods &middot; A shared PyTorch training pipeline</sub>
 </p>
 
 <p align="center">
