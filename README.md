@@ -1,6 +1,6 @@
 # KD-Benchmark
 
-**A PyTorch benchmark for knowledge distillation on CIFAR-100.
+**A PyTorch benchmark for knowledge distillation on CIFAR-100.**
 
 KD-Benchmark compares **13 knowledge distillation methods** across response-based, feature-based, and relation-based approaches under a shared training pipeline. 
 
@@ -212,5 +212,5 @@ KD-Benchmark/
 ## Acknowledgments
 
 **This project is the course project of lightweight deep learning.**
-
+(๑•̀ㅂ•́)و✧
 
