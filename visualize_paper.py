@@ -3,7 +3,6 @@
 Usage: python visualize_paper.py
        python visualize_paper.py --lang zh --formats pdf png svg
        python visualize_paper.py --runs /path/to/runs --seed 18
-See PAPER_FIGURES.md for units, statistical conventions, and figure captions.
 """
 from __future__ import annotations
 
