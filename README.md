@@ -1,12 +1,19 @@
-# KD-Benchmark
+<h1 align="center">KD-Benchmark</h1>
 
-KD-Benchmark compares **13 knowledge distillation methods** across response-based, feature-based, and relation-based approaches under a shared training pipeline. ✨
+<p align="center">
+  <strong>Knowledge Distillation on CIFAR-100</strong><br>
+  <sub>13 distillation methods &middot; A shared PyTorch training pipeline</sub>
+</p>
 
-[![Supported Methods](https://img.shields.io/badge/Supported_Methods-2563EB?style=for-the-badge)](#supported-methods)
-[![Results](https://img.shields.io/badge/Results-059669?style=for-the-badge)](#results)
-[![Getting Started](https://img.shields.io/badge/Getting_Started-EA580C?style=for-the-badge)](#getting-started)
-[![Extended Experiments](https://img.shields.io/badge/Extended_Experiments-7C3AED?style=for-the-badge)](#extended-experiments)
-[![Repository Structure](https://img.shields.io/badge/Repository_Structure-475569?style=for-the-badge)](#repository-structure)
+<p align="center">
+  <a href="#supported-methods"><img src="https://img.shields.io/badge/Methods-2563EB?style=flat-square" alt="Supported Methods"></a>&nbsp;
+  <a href="#results"><img src="https://img.shields.io/badge/Results-059669?style=flat-square" alt="Results"></a>&nbsp;
+  <a href="#getting-started"><img src="https://img.shields.io/badge/Quick_Start-D97706?style=flat-square" alt="Getting Started"></a>&nbsp;
+  <a href="#extended-experiments"><img src="https://img.shields.io/badge/Experiments-7C3AED?style=flat-square" alt="Extended Experiments"></a>&nbsp;
+  <a href="#repository-structure"><img src="https://img.shields.io/badge/Repository-DB2777?style=flat-square" alt="Repository Structure"></a>
+</p>
+
+KD-Benchmark compares **13 knowledge distillation methods** across response-based, feature-based, and relation-based approaches under a shared training pipeline.
 
 ## Highlights
 
@@ -18,7 +25,7 @@ KD-Benchmark compares **13 knowledge distillation methods** across response-base
 ## Supported Methods
 
 | Category | CLI Method | Year | Principle & Implementation Description | Reference |
-|---|---|---:|---|---|
+|:---:|:---:|:---:|:---:|:---:|
 | Response | kd | 2015 | Classic temperature KL, T² compensation, true label weight 1-alpha | [Hinton et al.](https://arxiv.org/abs/1503.02531) |
 | Response | dkd | 2022 | TCKD, NCKD; 20 epoch warmup; beta=2 for the main network pair | [DKD](https://arxiv.org/abs/2203.08679) |
 | Response | ctkd | 2023 | Global-T, gradient reversal, cosine curriculum; temperature range 1–10, unified KD objective, curriculum scheduling adapted | [CTKD, AAAI 2023](https://github.com/zhengli97/CTKD) |
@@ -41,23 +48,129 @@ CIFAR-100 classification with a ResNet-110 teacher and a ResNet-32 student. Gain
 
 ![Test accuracy and distillation gains across 13 methods](sec/main_comparison.png)
 
-| Category | Model / Method | Top-1 (%) ↑ | Top-5 (%) ↑ | Gain (pp) ↑ | ECE (%) ↓ |
-|:---|:---|---:|---:|---:|---:|
-| **Baseline** | Teacher ResNet-110 | 73.47 | 92.81 | — | 12.86 |
-| | Vanilla ResNet-32 | 70.41 | 91.77 | +0.00 | 9.85 |
-| **Response-based** | KD | 72.53 | 92.91 | +2.12 | 13.19 |
-| | DKD | 72.87 | 92.95 | +2.46 | 12.11 |
-| | CTKD | 72.39 | 93.08 | +1.98 | 12.82 |
-| | LSKD | 72.90 | 93.12 | +2.49 | 12.41 |
-| | RLD | 72.41 | **93.15** | +2.00 | 10.35 |
-| | GDKD | **73.37** | 93.10 | **+2.96** | 12.04 |
-| **Feature-based** | FitNet | 72.15 | 92.56 | +1.74 | 13.46 |
-| | AT | 71.72 | 92.67 | +1.31 | 9.38 |
-| | NST | 71.34 | 92.13 | +0.93 | **8.10** |
-| | ReviewKD | 72.75 | 92.75 | +2.34 | 8.79 |
-| **Relation-based** | SP | 72.56 | 92.95 | +2.15 | 8.34 |
-| | RKD | 71.24 | 92.76 | +0.83 | 9.80 |
-| | DIST | 73.04 | 93.03 | +2.63 | 13.23 |
+<table align="center">
+  <thead>
+    <tr>
+      <th align="center">Category</th>
+      <th align="center">Model / Method</th>
+      <th align="center">Top-1 &uarr;<br>(%)</th>
+      <th align="center">Top-5 &uarr;<br>(%)</th>
+      <th align="center">Gain &uarr;<br>(pp)</th>
+      <th align="center">ECE &darr;<br>(%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center" valign="middle" rowspan="2"><strong>Baseline</strong></td>
+      <td align="center">Teacher ResNet-110</td>
+      <td align="center">73.47</td>
+      <td align="center">92.81</td>
+      <td align="center">—</td>
+      <td align="center">12.86</td>
+    </tr>
+    <tr>
+      <td align="center">Vanilla ResNet-32</td>
+      <td align="center">70.41</td>
+      <td align="center">91.77</td>
+      <td align="center">+0.00</td>
+      <td align="center">9.85</td>
+    </tr>
+    <tr>
+      <td align="center" valign="middle" rowspan="6"><strong>Response</strong></td>
+      <td align="center">KD</td>
+      <td align="center">72.53</td>
+      <td align="center">92.91</td>
+      <td align="center">+2.12</td>
+      <td align="center">13.19</td>
+    </tr>
+    <tr>
+      <td align="center">DKD</td>
+      <td align="center">72.87</td>
+      <td align="center">92.95</td>
+      <td align="center">+2.46</td>
+      <td align="center">12.11</td>
+    </tr>
+    <tr>
+      <td align="center">CTKD</td>
+      <td align="center">72.39</td>
+      <td align="center">93.08</td>
+      <td align="center">+1.98</td>
+      <td align="center">12.82</td>
+    </tr>
+    <tr>
+      <td align="center">LSKD</td>
+      <td align="center">72.90</td>
+      <td align="center">93.12</td>
+      <td align="center">+2.49</td>
+      <td align="center">12.41</td>
+    </tr>
+    <tr>
+      <td align="center">RLD</td>
+      <td align="center">72.41</td>
+      <td align="center"><strong>93.15</strong></td>
+      <td align="center">+2.00</td>
+      <td align="center">10.35</td>
+    </tr>
+    <tr>
+      <td align="center">GDKD</td>
+      <td align="center"><strong>73.37</strong></td>
+      <td align="center">93.10</td>
+      <td align="center"><strong>+2.96</strong></td>
+      <td align="center">12.04</td>
+    </tr>
+    <tr>
+      <td align="center" valign="middle" rowspan="4"><strong>Feature</strong></td>
+      <td align="center">FitNet</td>
+      <td align="center">72.15</td>
+      <td align="center">92.56</td>
+      <td align="center">+1.74</td>
+      <td align="center">13.46</td>
+    </tr>
+    <tr>
+      <td align="center">AT</td>
+      <td align="center">71.72</td>
+      <td align="center">92.67</td>
+      <td align="center">+1.31</td>
+      <td align="center">9.38</td>
+    </tr>
+    <tr>
+      <td align="center">NST</td>
+      <td align="center">71.34</td>
+      <td align="center">92.13</td>
+      <td align="center">+0.93</td>
+      <td align="center"><strong>8.10</strong></td>
+    </tr>
+    <tr>
+      <td align="center">ReviewKD</td>
+      <td align="center">72.75</td>
+      <td align="center">92.75</td>
+      <td align="center">+2.34</td>
+      <td align="center">8.79</td>
+    </tr>
+    <tr>
+      <td align="center" valign="middle" rowspan="3"><strong>Relation</strong></td>
+      <td align="center">SP</td>
+      <td align="center">72.56</td>
+      <td align="center">92.95</td>
+      <td align="center">+2.15</td>
+      <td align="center">8.34</td>
+    </tr>
+    <tr>
+      <td align="center">RKD</td>
+      <td align="center">71.24</td>
+      <td align="center">92.76</td>
+      <td align="center">+0.83</td>
+      <td align="center">9.80</td>
+    </tr>
+    <tr>
+      <td align="center">DIST</td>
+      <td align="center">73.04</td>
+      <td align="center">93.03</td>
+      <td align="center">+2.63</td>
+      <td align="center">13.23</td>
+    </tr>
+  </tbody>
+</table>
 
 **Bold** marks the best result among the distillation methods. ↑ Higher is better; ↓ lower is better. ECE is the expected calibration error, expressed as a percentage.
 
@@ -69,11 +182,48 @@ All 13 methods improve upon the Vanilla baseline in this experiment. GDKD achiev
 
 ![Deployment cost of the teacher, Vanilla student, and GDKD student](sec/deployment.png)
 
-| Model | Top-1 (%) | Parameters (M) | MACs (M) | Checkpoint (MiB) | Latency (ms) | Throughput (images/s) |
-|:---|---:|---:|---:|---:|---:|---:|
-| Teacher ResNet-110 | 73.47 | 1.734 | 252.89 | 6.81 | 8.061 | 3740 |
-| Vanilla ResNet-32 | 70.41 | 0.470 | 68.87 | 1.85 | 2.232 | 13400 |
-| GDKD ResNet-32 | 73.37 | 0.470 | 68.87 | 1.85 | 2.271 | 12598 |
+<table align="center">
+  <thead>
+    <tr>
+      <th align="center">Model</th>
+      <th align="center">Top-1<br>(%)</th>
+      <th align="center">Parameters<br>(M)</th>
+      <th align="center">MACs<br>(M)</th>
+      <th align="center">Checkpoint<br>(MiB)</th>
+      <th align="center">Latency<br>(ms)</th>
+      <th align="center">Throughput<br>(images/s)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center">Teacher ResNet-110</td>
+      <td align="center">73.47</td>
+      <td align="center">1.734</td>
+      <td align="center">252.89</td>
+      <td align="center">6.81</td>
+      <td align="center">8.061</td>
+      <td align="center">3740</td>
+    </tr>
+    <tr>
+      <td align="center">Vanilla ResNet-32</td>
+      <td align="center">70.41</td>
+      <td align="center">0.470</td>
+      <td align="center">68.87</td>
+      <td align="center">1.85</td>
+      <td align="center">2.232</td>
+      <td align="center">13400</td>
+    </tr>
+    <tr>
+      <td align="center">GDKD ResNet-32</td>
+      <td align="center">73.37</td>
+      <td align="center">0.470</td>
+      <td align="center">68.87</td>
+      <td align="center">1.85</td>
+      <td align="center">2.271</td>
+      <td align="center">12598</td>
+    </tr>
+  </tbody>
+</table>
 
 Latency is measured at batch size 1; throughput is measured at batch size 32.
 
@@ -190,7 +340,7 @@ python train_student.py --methods kd --temperature 8 --alpha 0.5 --seed 18 --dev
 The sensitivity study uses classical KD with ResNet-110 → ResNet-32:
 
 | Sweep | Values | Fixed Parameter |
-|:---|:---|:---|
+|:---:|:---:|:---:|
 | Temperature T | 1, 2, 4, 6, 8, 16 | α = 0.5 |
 | Loss weight α | 0, 0.1, 0.3, 0.5, 0.7, 0.9, 1 | T = 4 |
 
@@ -217,3 +367,4 @@ KD-Benchmark/
 
 **This project is the course project of lightweight deep learning.**
 (๑•̀ㅂ•́)و✧
+
